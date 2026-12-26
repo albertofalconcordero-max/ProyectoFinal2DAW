@@ -27,7 +27,13 @@ No hay tests automáticos. Prueba manual (⚠️ sin comprobar):
 - `sql/`: script de la base de datos.
 - [docs/arquitectura.md](docs/arquitectura.md): diseño y endpoints. Su árbol incluye clases que aún no existen.
 - `SkinDao` y `ArranqueListener` están vacíos.
-- `LoginFiltro` es la plantilla de NetBeans: no protege nada. Antes de publicar la web hay que sustituir la plantilla entera: muestra la traza de errores al visitante y tiene `debug = true`.
+- `LoginFiltro` es la plantilla de NetBeans: no protege nada.
+
+## Antes de publicar
+- Sustituir la plantilla de `LoginFiltro` entera: muestra la traza de errores al visitante y tiene `debug = true`.
+- Limitar los intentos de login: ahora no hay límite.
+- Servir la web por HTTPS y marcar la cookie de sesión como `secure` en `web.xml`.
+- Conectar a MySQL con `csmarket_app` y una contraseña fuerte, no con `root`. El usuario está comentado al final de [el script SQL](sql/Proyecto_CSMARKET.sql).
 
 ## Normas
 - Código, comentarios, documentación y commits en español.
