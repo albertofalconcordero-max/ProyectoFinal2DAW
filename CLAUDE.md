@@ -13,11 +13,12 @@ Pico máximo, tendencia e "Inspeccionar" aún no están hechos.
 ## Ejecutar
 Pasos en [README.md](README.md#instalación). Hacen falta MySQL en marcha y `src/java/config.properties`.
 También hace falta JDK 26, porque `javac.source` y `javac.target` están en 26.
-En NetBeans: *Clean and Build* y *Run*. ⚠️ Sin comprobar.
-URL: http://localhost:8080/ProyectoGradoFinal2_Daw/ ⚠️ Sin comprobar.
+En NetBeans: *Clean and Build* y *Run*.
+URL: http://localhost:8080/ProyectoGradoFinal2_Daw/
+Comprobado el 2026-12-26 con NetBeans 31, JDK 26, Tomcat 9.0.125 y MySQL 8.4.
 
 ## Probar
-No hay tests automáticos. Prueba manual (⚠️ sin comprobar):
+No hay tests automáticos. Prueba manual:
 1. Registro, cierre de sesión y login, con usuario y con email.
 2. Rifles, Cuchillos y Todas, ordenando por precio. La primera carga tarda unos segundos.
 
