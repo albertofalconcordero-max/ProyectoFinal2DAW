@@ -1,9 +1,546 @@
 /*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : 6 oct 2026, 14:35:15
-    Author     : alber
-*/
+ * CS_MARKET · estilos.css
+ * Tema oscuro inspirado en CS2: fondo casi negro, naranja como color de acento
+ * y el color de rareza de cada skin en sus tarjetas.
+ *
+ * Índice:
+ *   1. Variables y base       5. Panel de login/registro
+ *   2. Fondo animado          6. Tarjetas de categoría
+ *   3. Barra superior         7. Catálogo y tarjetas de skin
+ *   4. Hero y botones         8. Avisos, pie y animaciones
+ */
 
+/* ============ 1. Variables y base ============ */
+:root {
+    --fondo: #0a0d12;
+    --panel: #121822;
+    --panel-2: #18202c;
+    --borde: #243042;
+    --texto: #e7edf4;
+    --suave: #8d9aab;
+    --acento: #f2a33a;        /* naranja CS */
+    --acento-oscuro: #c97d17;
+    --azul: #4fb3ff;
+    --error: #ff5c5c;
+    --ok: #3ddc84;
+    --radio: 14px;
+    --sombra: 0 18px 40px rgba(0, 0, 0, .45);
+    --titulos: 'Rajdhani', 'Segoe UI', sans-serif;
+    --cuerpo: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--cuerpo);
+    line-height: 1.55;
+}
+
+main { flex: 1; width: min(1200px, 100% - 32px); margin: 0 auto; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.1; margin: 0; }
+
+img { max-width: 100%; display: block; }
+
+[hidden] { display: none !important; }
+
+/* ============ 2. Fondo animado ============ */
+/* Dos manchas de luz que se mueven despacio + una rejilla fina, detrás de todo */
+.fondo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(600px circle at var(--x, 20%) 20%, rgba(242, 163, 58, .14), transparent 60%),
+        radial-gradient(500px circle at 85% 70%, rgba(79, 179, 255, .10), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 48px 48px,
+        var(--fondo);
+    animation: deriva 16s ease-in-out infinite alternate;
+}
+
+@keyframes deriva {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 120px 40px, -80px -30px, 0 48px, 48px 0, 0 0; }
+}
+
+/* ============ 3. Barra superior ============ */
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px max(16px, calc((100% - 1200px) / 2));
+    background: rgba(10, 13, 18, .78);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
+    animation: bajar .6s ease both;
+}
+
+.logo {
+    font-family: var(--titulos);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: .04em;
+}
+.logo span { color: var(--acento); }
+
+.menu { display: flex; gap: 6px; flex: 1; }
+.menu a {
+    position: relative;
+    padding: 6px 12px;
+    color: var(--suave);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: color .2s, background .2s;
+}
+.menu a::after {           /* rayita naranja que crece al pasar el ratón */
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+}
+.menu a:hover, .menu a.activa { color: var(--texto); }
+.menu a:hover::after, .menu a.activa::after { transform: scaleX(1); }
+
+.zona-usuario { display: flex; align-items: center; gap: 12px; animation: aparecer .4s ease both; }
+.chip-usuario {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    font-weight: 600;
+}
+.punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, .6);
+    animation: latido 2s infinite;
+}
+
+/* ============ 4. Hero y botones ============ */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr .9fr;
+    gap: 48px;
+    align-items: center;
+    padding: 72px 0 56px;
+    transition: padding .4s ease;
+}
+
+/* Con sesión iniciada: sin panel de login, el hero queda centrado y más limpio */
+body.logueado .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 64px 0 32px;
+}
+body.logueado .hero-texto { max-width: 760px; margin: 0 auto; }
+body.logueado .hero-acciones { justify-content: center; }
+
+.hero-texto { animation: subir .7s ease both; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; margin: 14px 0 18px; }
+.hero p { color: var(--suave); font-size: 1.08rem; max-width: 560px; }
+body.logueado .hero p { margin-left: auto; margin-right: auto; }
+.hero-saludo { color: var(--acento) !important; font-weight: 600; animation: aparecer .5s ease both; }
+
+.resaltado {
+    background: linear-gradient(90deg, var(--acento), #ffd28a, var(--acento));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brillo 4s linear infinite;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid var(--acento);
+    border-radius: 6px;
+    color: var(--acento);
+    font-family: var(--titulos);
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: .8rem;
+}
+
+.hero-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--acento), var(--acento-oscuro));
+    color: #1b1206;
+    font: 600 .95rem var(--cuerpo);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s;
+}
+.boton:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(242, 163, 58, .3); }
+.boton:active { transform: translateY(0); }
+.boton:disabled { filter: grayscale(.6); cursor: wait; }
+.boton-fantasma { background: transparent; color: var(--texto); border-color: var(--borde); }
+.boton-fantasma:hover { border-color: var(--acento); box-shadow: none; }
+.boton-ancho { width: 100%; margin-top: 6px; }
+.boton.cargando::after {      /* ruedita mientras se espera al servidor */
+    content: '';
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar .7s linear infinite;
+}
+
+/* ============ 5. Panel de login/registro ============ */
+.panel-auth {
+    --pestana: 0;
+    padding: 26px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    animation: entrarDerecha .7s .15s ease both;
+}
+.panel-auth.saliendo { animation: salir .45s ease forwards; }
+
+.pestanas {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--borde);
+}
+.pestana {
+    padding: 10px 0 12px;
+    background: none;
+    border: 0;
+    color: var(--suave);
+    font: 600 1.05rem var(--titulos);
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: color .2s;
+}
+.pestana.activa { color: var(--texto); }
+.pestana-indicador {       /* se desplaza a la pestaña activa con --pestana (0 o 1) */
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 50%;
+    height: 2px;
+    background: var(--acento);
+    transform: translateX(calc(var(--pestana) * 100%));
+    transition: transform .3s ease;
+}
+
+.formulario { display: grid; gap: 14px; animation: aparecer .35s ease both; }
+.formulario label { display: grid; gap: 6px; font-size: .88rem; color: var(--suave); font-weight: 500; }
+.formulario small { color: #5f6b7b; }
+.formulario input {
+    padding: 11px 13px;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    color: var(--texto);
+    font: inherit;
+    font-size: .95rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+.formulario input:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(242, 163, 58, .18);
+}
+.formulario input:user-invalid { border-color: var(--error); }
+.formulario.agitar { animation: agitar .45s ease; }
+
+.mensaje-form { min-height: 1.4em; margin: 14px 0 0; font-size: .9rem; }
+.mensaje-form.error { color: var(--error); animation: aparecer .3s ease both; }
+
+/* ============ 6. Tarjetas de categoría ============ */
+.apartados { padding: 24px 0 72px; }
+.titulo-seccion { font-size: 2rem; font-weight: 700; }
+.apartados .titulo-seccion { margin-bottom: 22px; }
+
+.rejilla-apartados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta-apartado {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    transition: transform .3s ease, border-color .3s, box-shadow .3s;
+    animation: subir .6s ease both;
+}
+.tarjeta-apartado:nth-child(2) { animation-delay: .1s; }
+.tarjeta-apartado:nth-child(3) { animation-delay: .2s; }
+.tarjeta-apartado::before {   /* destello que cruza la tarjeta al pasar el ratón */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .08), transparent);
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+}
+.tarjeta-apartado:hover { transform: translateY(-6px); border-color: var(--acento); box-shadow: var(--sombra); }
+.tarjeta-apartado:hover::before { left: 130%; }
+
+.apartado-imagen {
+    height: 150px;
+    margin-bottom: 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 60%, rgba(242, 163, 58, .18), transparent 70%);
+}
+.apartado-imagen img { max-height: 130px; transition: transform .45s ease; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); }
+.tarjeta-apartado:hover .apartado-imagen img { transform: scale(1.08) rotate(-4deg); }
+.tarjeta-apartado h3 { font-size: 1.6rem; margin-bottom: 6px; }
+.tarjeta-apartado p { color: var(--suave); margin: 0 0 18px; flex: 1; }
+.apartado-ir { color: var(--acento); font-weight: 600; }
+.apartado-ir span { display: inline-block; transition: transform .25s; }
+.tarjeta-apartado:hover .apartado-ir span { transform: translateX(6px); }
+
+/* ============ 7. Catálogo y tarjetas de skin ============ */
+.catalogo { padding: 40px 0 72px; }
+
+.catalogo-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    animation: subir .5s ease both;
+}
+.catalogo-contador { margin: 6px 0 0; color: var(--suave); }
+
+.controles { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+.filtros {
+    display: flex;
+    padding: 4px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+}
+.filtro {
+    padding: 8px 16px;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    color: var(--suave);
+    font: 600 .92rem var(--cuerpo);
+    cursor: pointer;
+    transition: background .25s, color .25s;
+}
+.filtro:hover { color: var(--texto); }
+.filtro.activa { background: var(--acento); color: #1b1206; }
+
+.selector { display: flex; align-items: center; gap: 10px; color: var(--suave); font-size: .9rem; }
+.selector select {
+    padding: 9px 12px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+}
+.selector select:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+.rejilla-skins {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.skin {
+    --rareza: var(--suave);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 330px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    transition: transform .25s ease, border-color .25s, box-shadow .25s;
+    /* Entrada en cascada: cada tarjeta espera un poco más que la anterior (--i) */
+    animation: subir .5s ease both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+}
+.skin::before {   /* franja superior con el color de la rareza */
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--rareza);
+}
+.skin:hover {
+    transform: translateY(-6px);
+    border-color: var(--rareza);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .5), 0 0 24px -6px var(--rareza);
+}
+
+.skin-imagen {
+    display: grid;
+    place-items: center;
+    height: 160px;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--rareza) 28%, transparent), transparent 70%);
+}
+.skin-imagen img {
+    max-height: 128px;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .55));
+    transition: transform .4s ease;
+}
+.skin:hover .skin-imagen img { transform: scale(1.1) rotate(-5deg); animation: flotar 2.2s ease-in-out .4s infinite; }
+
+.skin-info { padding: 4px 16px 0; flex: 1; }
+.skin-arma { color: var(--suave); font-size: .82rem; font-weight: 500; }
+.skin-patron { font-size: 1.35rem; margin: 2px 0 10px; }
+.skin-detalles { display: flex; flex-wrap: wrap; gap: 6px; }
+.skin-estado, .skin-rareza {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: .74rem;
+    font-weight: 600;
+}
+.skin-estado { background: rgba(255, 255, 255, .06); color: var(--suave); }
+.skin-rareza { color: var(--rareza); background: color-mix(in srgb, var(--rareza) 14%, transparent); }
+
+.skin-pie {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px 16px;
+    margin-top: 12px;
+    border-top: 1px solid var(--borde);
+}
+.skin-precio { display: grid; }
+.skin-precio small { color: var(--suave); font-size: .74rem; }
+.skin-precio strong { font-family: var(--titulos); font-size: 1.4rem; color: var(--acento); line-height: 1.1; white-space: nowrap; }
+.skin-precio strong.sin-precio { font-size: 1rem; color: var(--suave); }
+.skin-enlace {
+    padding: 6px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: .8rem;
+    color: var(--suave);
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+}
+.skin-enlace:hover { color: var(--texto); border-color: var(--azul); }
+
+/* Tarjeta "esqueleto" mientras carga: un brillo que pasa de izquierda a derecha */
+.skin.esqueleto {
+    animation: none;
+    background: linear-gradient(100deg, var(--panel) 30%, var(--panel-2) 50%, var(--panel) 70%);
+    background-size: 300% 100%;
+    animation: esqueleto 1.3s ease-in-out infinite;
+}
+.skin.esqueleto::before { display: none; }
+
+.catalogo-error { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--error); }
+
+/* ============ 8. Avisos, pie y animaciones ============ */
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    background: var(--panel-2);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--ok);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 30px);
+    transition: opacity .3s, transform .3s;
+}
+.aviso.error { border-left-color: var(--error); }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+.pie {
+    padding: 22px 16px;
+    text-align: center;
+    color: #5f6b7b;
+    font-size: .85rem;
+    border-top: 1px solid var(--borde);
+}
+
+.aparecer { animation: aparecer .5s ease both; }
+
+@keyframes subir        { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes bajar        { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes aparecer     { from { opacity: 0; } to { opacity: 1; } }
+@keyframes entrarDerecha { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes salir        { to { opacity: 0; transform: translateX(40px) scale(.96); } }
+@keyframes brillo       { to { background-position: 200% center; } }
+@keyframes girar        { to { transform: rotate(360deg); } }
+@keyframes flotar       { 0%, 100% { transform: scale(1.1) rotate(-5deg) translateY(0); } 50% { transform: scale(1.1) rotate(-5deg) translateY(-6px); } }
+@keyframes esqueleto    { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes latido       { 70% { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+@keyframes agitar       { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Quien tenga activado "reducir movimiento" en su sistema no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Móvil y tablet ---- */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
+    .rejilla-apartados { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .barra { flex-wrap: wrap; gap: 10px 16px; }
+    .menu { order: 3; flex-basis: 100%; overflow-x: auto; }
+    .zona-usuario, #botonEntrar { margin-left: auto; }
+    .chip-usuario { display: none; }
+    .controles { width: 100%; }
+    .filtros { width: 100%; }
+    .filtro { flex: 1; padding: 8px 6px; }
+}

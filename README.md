@@ -23,12 +23,22 @@ CS_MARKET es una aplicación web para consultar el mercado de skins de Counter-S
 
 - Backend: Java con servlets (Java EE 8, `javax.servlet`, sobre Tomcat 9) y JDBC. Ver [decisión 0002](docs/decisiones/0002-backend-servlets.md).
 - Frontend: HTML, CSS y JavaScript.
-- Base de datos: _pendiente de decidir_.
+- Base de datos: MySQL (`Proyecto_CSMARKET`). Ver [decisión 0003](docs/decisiones/0003-beta-login-y-catalogo.md).
+- Librerías (en `web/WEB-INF/lib`): Gson, `org.brotli:dec` y `mysql-connector-j`.
 
 ## Instalación
 
-_Pendiente._ Se completará cuando exista el primer código ejecutable (versión de Java, Tomcat, base de datos y cómo configurarla).
+1. Tener MySQL 8 en marcha y ejecutar una vez `sql/Proyecto_CSMARKET.sql` (crea la base `Proyecto_CSMARKET` y la tabla `usuarios`).
+2. Copiar `src/java/config.example.properties` como `src/java/config.properties` (si no existe) y rellenar:
+   ```properties
+   db.url=jdbc:mysql://localhost:3306/Proyecto_CSMARKET?serverTimezone=Europe/Madrid&allowPublicKeyRetrieval=true&useSSL=false
+   db.usuario=root
+   db.password=tu_contraseña
+   ```
+3. Abrir el proyecto en NetBeans con Tomcat 9 configurado como servidor.
 
 ## Ejecución
 
-_Pendiente._
+En NetBeans: *Clean and Build* y después *Run*. La web queda en `http://localhost:8080/ProyectoGradoFinal2_Daw/`.
+
+La primera vez que se abre el catálogo tarda unos segundos porque descarga el catálogo de CSGO-API.

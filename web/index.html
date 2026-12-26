@@ -1,15 +1,115 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
--->
-<html>
+<html lang="es">
     <head>
-        <title>TODO supply a title</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CS_MARKET · Precios de skins de CS2</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/estilos.css">
     </head>
     <body>
-        <div>TODO write content</div>
+        <div class="fondo" aria-hidden="true"></div>
+
+        <!-- Barra superior: igual en todas las páginas -->
+        <header class="barra">
+            <a class="logo" href="index.html">CS<span>_</span>MARKET</a>
+            <nav class="menu">
+                <a href="catalogo.html?cat=rifles">Rifles</a>
+                <a href="catalogo.html?cat=cuchillos">Cuchillos</a>
+                <a href="catalogo.html?cat=todas">Todas</a>
+            </nav>
+            <!-- Solo se ve con la sesión iniciada (lo controla app.js) -->
+            <div class="zona-usuario" id="zonaUsuario" hidden>
+                <span class="chip-usuario"><span class="punto"></span><span id="nombreUsuario"></span></span>
+                <button class="boton boton-fantasma" id="botonLogout" type="button">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" id="hero">
+                <div class="hero-texto">
+                    <span class="etiqueta">Beta</span>
+                    <h1>Precios de skins de CS2 <span class="resaltado">en tiempo real</span></h1>
+                    <p class="hero-saludo" id="saludo" hidden></p>
+                    <p>Consulta lo que vale cada skin ahora mismo en el mercado, con datos de Skinport y
+                        el catálogo completo de CS2. Empieza por rifles, cuchillos o míralo todo junto.</p>
+                    <div class="hero-acciones">
+                        <a class="boton" href="catalogo.html?cat=todas">Ver todas las skins</a>
+                        <a class="boton boton-fantasma" href="catalogo.html?cat=cuchillos">Cuchillos ★</a>
+                    </div>
+                </div>
+
+                <!-- Panel de login / registro. Se esconde al iniciar sesión -->
+                <aside class="panel-auth" id="panelAuth" hidden>
+                    <div class="pestanas" role="tablist">
+                        <button class="pestana activa" type="button" data-form="formLogin" role="tab">Iniciar sesión</button>
+                        <button class="pestana" type="button" data-form="formRegistro" role="tab">Registrarse</button>
+                        <span class="pestana-indicador" aria-hidden="true"></span>
+                    </div>
+
+                    <form class="formulario" id="formLogin" data-api="api/login" novalidate>
+                        <label>Usuario o email
+                            <input name="usuario" autocomplete="username" required>
+                        </label>
+                        <label>Contraseña
+                            <input name="password" type="password" autocomplete="current-password" required>
+                        </label>
+                        <button class="boton boton-ancho" type="submit">Entrar</button>
+                    </form>
+
+                    <form class="formulario" id="formRegistro" data-api="api/registro" hidden novalidate>
+                        <label>Nombre de usuario
+                            <input name="usuario" autocomplete="username" minlength="3" maxlength="30"
+                                   pattern="[A-Za-z0-9_.\-]{3,30}" required>
+                        </label>
+                        <label>Email
+                            <input name="email" type="email" autocomplete="email" maxlength="100" required>
+                        </label>
+                        <label>Contraseña <small>(mínimo 8 caracteres)</small>
+                            <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <label>Repite la contraseña
+                            <input name="password2" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <button class="boton boton-ancho" type="submit">Crear cuenta</button>
+                    </form>
+
+                    <p class="mensaje-form" id="mensajeForm" role="alert"></p>
+                </aside>
+            </section>
+
+            <section class="apartados">
+                <h2 class="titulo-seccion">Explora por categoría</h2>
+                <div class="rejilla-apartados">
+                    <a class="tarjeta-apartado" href="catalogo.html?cat=rifles" data-preview="rifles">
+                        <div class="apartado-imagen"><img alt="" hidden></div>
+                        <h3>Rifles</h3>
+                        <p>AK-47, M4A4, M4A1-S y AWP: las armas que más se ven en cada partida.</p>
+                        <span class="apartado-ir">Ver 10 rifles <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="tarjeta-apartado" href="catalogo.html?cat=cuchillos" data-preview="cuchillos">
+                        <div class="apartado-imagen"><img alt="" hidden></div>
+                        <h3>Cuchillos</h3>
+                        <p>Karambit, Butterfly, M9 Bayonet... los objetos más caros del juego.</p>
+                        <span class="apartado-ir">Ver 10 cuchillos <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="tarjeta-apartado" href="catalogo.html?cat=todas" data-preview="todas">
+                        <div class="apartado-imagen"><img alt="" hidden></div>
+                        <h3>Todas</h3>
+                        <p>Rifles y cuchillos juntos, para ordenarlos por precio y compararlos.</p>
+                        <span class="apartado-ir">Ver las 20 skins <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">
+            CS_MARKET · TFG 2º DAW · Datos: CSGO-API y Skinport. No afiliado con Valve.
+        </footer>
+
+        <div class="aviso" id="aviso" role="status"></div>
+        <script src="js/app.js"></script>
     </body>
 </html>

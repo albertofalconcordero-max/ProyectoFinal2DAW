@@ -13,19 +13,12 @@ El float no aparece en el catálogo ni en Skinport. Hay que investigar cómo se 
 ### ¿Cómo conectar la web con la cuenta de juego?
 Qué método de inicio de sesión usar para leer el inventario del usuario y qué permisos hacen falta.
 
-### ¿Cómo descomprimir Brotli (`Accept-Encoding: br`) en Java?
-Java no trae Brotli de serie. Hay que elegir librería.
-
-### ¿Cada cuánto consultar Skinport?
-Depende de los límites de peticiones de su API y de lo "en tiempo real" que queramos que sea.
-
-### ¿Qué base de datos usar?
-Motor y diseño de tablas para catálogo e histórico de precios.
-
-### ¿Gson o Jackson para el JSON?
-
 ## Resueltas
 
 | Duda | Respuesta | Fecha |
 |---|---|---|
 | ¿Servlets o Spring Boot? | Servlets. Ver decisión 0002 | 2026-10-06 |
+| ¿Qué base de datos usar? | MySQL, base `Proyecto_CSMARKET`. De momento solo la tabla `usuarios`. Ver decisión 0003 | 2026-11-16 |
+| ¿Gson o Jackson para el JSON? | Gson. Ver decisión 0003 | 2026-11-16 |
+| ¿Cómo descomprimir Brotli en Java? | Librería `org.brotli:dec` (`BrotliInputStream`). Ver decisión 0003 | 2026-11-16 |
+| ¿Cada cuánto consultar Skinport? | Como mucho cada 5 minutos (refresca cada 5 min y permite 8 peticiones cada 5 min). En la beta, caché en memoria de 5 min | 2026-11-16 |

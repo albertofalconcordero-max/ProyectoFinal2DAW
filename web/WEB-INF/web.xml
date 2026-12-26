@@ -12,18 +12,67 @@
         <description>ServletContextListener</description>
         <listener-class>listener.ArranqueListener</listener-class>
     </listener>
+
+    <!-- ===== API de CS_MARKET: todas las rutas empiezan por /api y devuelven JSON ===== -->
+
+    <!-- GET  /api/skins?categoria=rifles|cuchillos|todas&orden=asc|desc -->
     <servlet>
         <servlet-name>SkinServlet</servlet-name>
         <servlet-class>controlador.SkinServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>SkinServlet</servlet-name>
-        <url-pattern>/SkinServlet</url-pattern>
+        <url-pattern>/api/skins</url-pattern>
     </servlet-mapping>
+
+    <!-- POST /api/registro -->
+    <servlet>
+        <servlet-name>RegistroServlet</servlet-name>
+        <servlet-class>controlador.RegistroServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegistroServlet</servlet-name>
+        <url-pattern>/api/registro</url-pattern>
+    </servlet-mapping>
+
+    <!-- POST /api/login -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controlador.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/api/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- POST /api/logout -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>controlador.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/api/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- GET  /api/sesion -->
+    <servlet>
+        <servlet-name>SesionServlet</servlet-name>
+        <servlet-class>controlador.SesionServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SesionServlet</servlet-name>
+        <url-pattern>/api/sesion</url-pattern>
+    </servlet-mapping>
+
     <session-config>
         <session-timeout>
             30
         </session-timeout>
+        <!-- La cookie de sesión no se puede leer desde JavaScript -->
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
     </session-config>
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>

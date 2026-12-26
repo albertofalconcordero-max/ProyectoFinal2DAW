@@ -73,7 +73,7 @@ Las llamadas a las APIs externas (Skinport, CSGO-API, Steam) se hacen siempre de
 ## Componentes
 
 ### Catálogo
-Carga el JSON de CSGO-API y lo cruza con los precios por `market_hash_name`.
+Carga el JSON de CSGO-API y lo cruza con los precios por `market_hash_name`. En la beta solo se muestran 10 rifles y 10 cuchillos elegidos a mano (listas en `ServicioCatalogo`). Los precios de Skinport se guardan en memoria 5 minutos.
 
 ### Precios e histórico
 - Precio actual: endpoint `/v1/items` de Skinport.
@@ -84,5 +84,19 @@ Carga el JSON de CSGO-API y lo cruza con los precios por `market_hash_name`.
 ### Inspeccionar (float y estado)
 Conexión con la cuenta de juego para leer el inventario y obtener el float de cada skin. _Pendiente de investigar_ (ver [dudas](dudas.md)).
 
+### Usuarios y sesión
+Registro y login contra la tabla `usuarios`. La contraseña se guarda con hash PBKDF2 (`util/Contrasenas.java`). Al iniciar sesión el usuario se guarda en la `HttpSession`. Ver [decisión 0003](decisiones/0003-beta-login-y-catalogo.md).
+
+| Endpoint | Método | Qué hace |
+|---|---|---|
+| `api/registro` | POST | Crea la cuenta y deja la sesión iniciada |
+| `api/login` | POST | Inicia sesión con usuario o email |
+| `api/logout` | POST | Cierra la sesión |
+| `api/sesion` | GET | Dice si hay alguien logueado |
+| `api/skins?categoria=rifles\|cuchillos\|todas&orden=asc\|desc` | GET | Lista de skins con precio |
+
 ### Base de datos
-Motor y modelo de tablas: _pendientes_.
+MySQL, base `Proyecto_CSMARKET` (script en `sql/Proyecto_CSMARKET.sql`). Tablas:
+
+- `usuarios` (id, nombre_usuario, email, password_hash, fecha_registro).
+- Precios e histórico: _pendiente_.
